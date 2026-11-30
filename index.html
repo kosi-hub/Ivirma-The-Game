@@ -281,7 +281,7 @@ function newClaim(){S.claimN++;let cl;
 const claimReady=()=>{const c=S.claim;return c&&c.lines.every(l=>l.got>=l.need)&&(!c.verify||c.verify.done)};
 function rushPct(){const c=S.claim;let m=0,t=0;c.lines.forEach(l=>{m+=Math.max(0,l.need-l.got);t+=l.need});if(c.verify){t+=3;if(!c.verify.done)m+=3}return Math.round(clamp(92-75*m/t,10,92))}
 
-function toast(m,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=m;const b=$('toasts');b.prepend(d);while(b.children.length>2)b.lastChild.remove();setTimeout(()=>d.remove(),bad?4600:3600)}
+function toast(m,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.textContent=m;const b=$('toasts');b.prepend(d);while(b.children.length>2)b.lastChild.remove();setTimeout(()=>d.remove(),bad?7500:6000)}
 function hint(m){const n=performance.now();if(m===hintK&&n-hintT<5000)return;hintK=m;hintT=n;toast(m)}
 function dip(n){n=Math.round(n);S.pat-=n;FX.push({x:S.p.x,y:S.p.y-66,t:1.6,txt:'−'+n+' patience',c:'#ff8a8a'});const m=$('mPa');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit')}
 function writeup(m){sfx('writeup');S.writeups++;toast(m+` Write-up ${S.writeups} of 3.`,1);if(S.writeups>=3)end('fired')}
